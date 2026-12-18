@@ -49,6 +49,10 @@ cp "$OBJ_DIR/DeviceInfo" "$APP_DIR/DeviceInfo"
 chmod +x "$APP_DIR/DeviceInfo"
 cp Support/Info.plist "$APP_DIR/Info.plist"
 
+if [ ! -f "$ROOT/Design/AppIcon-1024.png" ]; then
+  python3 "$ROOT/Design/icon_gen.py" "$ROOT/Design/AppIcon-1024.png"
+fi
+
 python3 - "$ROOT/Design/AppIcon-1024.png" "$APP_DIR" <<'PY'
 import sys, pathlib
 from PIL import Image
